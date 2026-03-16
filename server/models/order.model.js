@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Product } from "./product.model";
+import { Product } from "./product.model.js";
 
 const orderSchema = new mongoose.Schema({
   items: [
@@ -8,7 +8,7 @@ const orderSchema = new mongoose.Schema({
         type: Number,
         required: true,
       },
-      Product: {
+      product: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Product",
         required: true,
@@ -19,7 +19,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  PaymentInfo: {
+  paymentInfo: {
     type: String,
   },
   user: {
@@ -34,6 +34,10 @@ const orderSchema = new mongoose.Schema({
   address: {
     type: String,
     required: true,
+  },
+  status: {
+    type: String,
+    default: "pending",
   },
   paidAt: {
     type: String,
